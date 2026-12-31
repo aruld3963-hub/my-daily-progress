@@ -25,10 +25,10 @@ public class User {
     private String passwordHash;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 20)
+    @Column(nullable = false, length = 20, columnDefinition = "VARCHAR(20) NOT NULL DEFAULT 'USER'")
     private Role role = Role.USER;
 
-    @Column(nullable = false)
+    @Column(nullable = false, columnDefinition = "BIT(1) NOT NULL DEFAULT b'1'")
     private boolean enabled = true;
 
     @Column(name = "created_at", nullable = false, updatable = false)

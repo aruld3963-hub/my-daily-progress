@@ -190,39 +190,22 @@ public class ProgressService {
 
     public Motivation buildMotivation(int total, int completed, int percentage) {
         if (total == 0) {
-            return new Motivation(
-                    "Add your daily activities to start tracking your progress and building strong habits!",
-                    "info"
-            );
+            return new Motivation("No tasks yet", "info");
         }
         if (percentage == 0) {
-            return new Motivation(
-                    "Every great day starts with one small step. Complete your first activity to build momentum!",
-                    "start"
-            );
+            return new Motivation("Not started", "start");
         }
         if (percentage < 40) {
-            return new Motivation(
-                    "Nice start! You've knocked out " + completed + " of " + total + " tasks. Keep going steady.",
-                    "progress"
-            );
+            return new Motivation(completed + " of " + total + " done", "progress");
         }
         if (percentage < 70) {
-            return new Motivation(
-                    "Great momentum! You're around halfway done — stay focused and keep checking things off.",
-                    "good"
-            );
+            return new Motivation("Halfway there", "good");
         }
         if (percentage < 100) {
-            return new Motivation(
-                    "Almost there! Just " + (total - completed) + " task" + ((total - completed) == 1 ? "" : "s") + " left to hit 100% today!",
-                    "almost"
-            );
+            int left = total - completed;
+            return new Motivation(left + " left", "almost");
         }
-        return new Motivation(
-                "Outstanding! You completed 100% of your daily goals today. Consistency is your superpower!",
-                "complete"
-        );
+        return new Motivation("All completed", "complete");
     }
 
     public static class Motivation {

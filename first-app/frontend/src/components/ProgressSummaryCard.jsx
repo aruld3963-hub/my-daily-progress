@@ -15,9 +15,7 @@ export default function ProgressSummaryCard({ progress }) {
   const pending = progress?.pendingTasks ?? 0;
   const percentage = progress?.completionPercentage ?? 0;
   const currentStreak = progress?.currentStreak ?? 0;
-  const message =
-    progress?.motivationalMessage ||
-    'Add your daily activities to start building unstoppable consistency!';
+  const message = progress?.motivationalMessage || '';
 
   const barToneClass = percentage < 40 ? 'low' : percentage < 75 ? 'mid' : '';
 
@@ -26,28 +24,24 @@ export default function ProgressSummaryCard({ progress }) {
       <div className="progress-hero-top">
         <div>
           <div className="hero-eyebrow">
-            Today &bull; {progress?.date ? formatLongDate(progress.date) : formatLongDate()}
+            {progress?.date ? formatLongDate(progress.date) : formatLongDate()}
           </div>
-          <h2 className="hero-title">
-            {percentage === 100 && total > 0
-              ? 'All Daily Goals Completed!'
-              : pending > 0
-              ? `${pending} ${pending === 1 ? 'task' : 'tasks'} left to finish today`
-              : 'Ready to track your day'}
-          </h2>
-          <div className="hero-motivation">
-            {percentage === 100 && total > 0 ? (
-              <Trophy size={16} color="#fcd34d" />
-            ) : (
-              <Sparkles size={16} color="#a5b4fc" />
-            )}
-            <span>{message}</span>
-          </div>
+          <h2 className="hero-title">Today&rsquo;s Progress</h2>
+          {message && (
+            <div className="hero-motivation">
+              {percentage === 100 && total > 0 ? (
+                <Trophy size={16} color="#fcd34d" />
+              ) : (
+                <Sparkles size={16} color="#a5b4fc" />
+              )}
+              <span>{message}</span>
+            </div>
+          )}
         </div>
 
         <div className="hero-percent-box">
           <div className="hero-percent tabular-nums">{percentage}%</div>
-          <div className="hero-percent-label">Daily Completion</div>
+          <div className="hero-percent-label">Completed</div>
         </div>
       </div>
 
@@ -74,7 +68,7 @@ export default function ProgressSummaryCard({ progress }) {
           </div>
           <div>
             <div className="hero-stat-value tabular-nums">{total}</div>
-            <div className="hero-stat-label">Total Tasks</div>
+            <div className="hero-stat-label">Total</div>
           </div>
         </div>
 
@@ -104,7 +98,7 @@ export default function ProgressSummaryCard({ progress }) {
           </div>
           <div>
             <div className="hero-stat-value tabular-nums">{currentStreak}d</div>
-            <div className="hero-stat-label">Current Streak</div>
+            <div className="hero-stat-label">Streak</div>
           </div>
         </div>
       </div>

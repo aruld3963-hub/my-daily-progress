@@ -19,11 +19,7 @@ export default function ConfirmDeleteModal({ task, deleting, onCancel, onConfirm
 
         <div className="modal-body">
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.93rem' }}>
-            Are you sure you want to delete <strong>&ldquo;{task.title}&rdquo;</strong> from your
-            daily tracker?
-          </p>
-          <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem' }}>
-            Past history records from previous days will remain safely preserved in MySQL.
+            Delete <strong>&ldquo;{task.title}&rdquo;</strong>?
           </p>
         </div>
 

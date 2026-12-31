@@ -128,7 +128,7 @@ export default function HistoryPage({ refreshSignal }) {
             <div className="stat-value tabular-nums">
               {history?.averageCompletionPercentage ?? 0}%
             </div>
-            <div className="stat-label">Monthly Average</div>
+            <div className="stat-label">Average</div>
           </div>
         </div>
 
@@ -138,7 +138,7 @@ export default function HistoryPage({ refreshSignal }) {
           </div>
           <div>
             <div className="stat-value tabular-nums">{history?.perfectDays ?? 0}</div>
-            <div className="stat-label">Perfect 100% Days</div>
+            <div className="stat-label">100% Days</div>
           </div>
         </div>
 
@@ -148,7 +148,7 @@ export default function HistoryPage({ refreshSignal }) {
           </div>
           <div>
             <div className="stat-value tabular-nums">{history?.currentStreak ?? 0}d</div>
-            <div className="stat-label">Current Streak</div>
+            <div className="stat-label">Streak</div>
           </div>
         </div>
 
@@ -203,7 +203,7 @@ export default function HistoryPage({ refreshSignal }) {
             {loadingMonth ? (
               <div className="loading-state">
                 <div className="spinner" />
-                <span>Loading history from MySQL...</span>
+                <span>Loading...</span>
               </div>
             ) : (
               <>
@@ -315,12 +315,11 @@ export default function HistoryPage({ refreshSignal }) {
           {loadingDay ? (
             <div className="loading-state" style={{ padding: '32px 10px' }}>
               <div className="spinner" />
-              <span>Loading day details...</span>
+              <span>Loading...</span>
             </div>
           ) : !dayDetail || dayDetail.totalTasks === 0 ? (
             <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', marginTop: 12 }}>
-              No activity history was recorded for this date. Progress is saved automatically in
-              MySQL each day you open and use the app.
+              No records
             </p>
           ) : (
             <>
@@ -353,10 +352,6 @@ export default function HistoryPage({ refreshSignal }) {
                   style={{ width: `${dayDetail.completionPercentage}%` }}
                 />
               </div>
-
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: 10 }}>
-                {dayDetail.motivationalMessage}
-              </p>
 
               <div className="detail-task-list">
                 {dayDetail.tasks.map((item) => (

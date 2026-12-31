@@ -73,7 +73,7 @@ export default function TaskModal({ isOpen, editingTask, onClose, onSave }) {
     <div className="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="task-modal-title">
       <div className="modal">
         <div className="modal-header">
-          <h2 id="task-modal-title">{editingTask ? 'Edit Daily Task' : 'Add New Daily Task'}</h2>
+          <h2 id="task-modal-title">{editingTask ? 'Edit Task' : 'Add Task'}</h2>
           <button type="button" className="btn-ghost" onClick={onClose} aria-label="Close modal">
             <X size={20} />
           </button>
@@ -89,13 +89,13 @@ export default function TaskModal({ isOpen, editingTask, onClose, onSave }) {
 
             <div className="form-group">
               <label className="form-label" htmlFor="task-title-input">
-                Task Title *
+                Title
               </label>
               <input
                 id="task-title-input"
                 type="text"
                 className="form-input"
-                placeholder="e.g., System Design Reading"
+                placeholder="Task title"
                 maxLength={120}
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
@@ -106,12 +106,12 @@ export default function TaskModal({ isOpen, editingTask, onClose, onSave }) {
 
             <div className="form-group">
               <label className="form-label" htmlFor="task-desc-input">
-                Short Description (optional)
+                Notes
               </label>
               <textarea
                 id="task-desc-input"
                 className="form-textarea"
-                placeholder="Add a clear goal so you know when it's done..."
+                placeholder="Optional"
                 maxLength={500}
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
@@ -139,7 +139,7 @@ export default function TaskModal({ isOpen, editingTask, onClose, onSave }) {
 
               <div className="form-group">
                 <label className="form-label" htmlFor="task-time-input">
-                  Daily Reminder Time
+                  Reminder Time
                 </label>
                 <input
                   id="task-time-input"
@@ -153,8 +153,7 @@ export default function TaskModal({ isOpen, editingTask, onClose, onSave }) {
 
             <div className="toggle-row" style={{ paddingBottom: 0, borderBottom: 'none' }}>
               <div className="toggle-info">
-                <h4>Enable reminder for this task</h4>
-                <p>Get notified if this task is still incomplete at the scheduled time.</p>
+                <h4>Enable Reminder</h4>
               </div>
               <label className="switch">
                 <input
@@ -173,7 +172,7 @@ export default function TaskModal({ isOpen, editingTask, onClose, onSave }) {
               Cancel
             </button>
             <button type="submit" className="btn btn-primary" disabled={saving}>
-              {saving ? 'Saving...' : editingTask ? 'Save Changes' : 'Create Task'}
+              {saving ? 'Saving...' : editingTask ? 'Save' : 'Add Task'}
             </button>
           </div>
         </form>

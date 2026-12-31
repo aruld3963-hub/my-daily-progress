@@ -99,30 +99,21 @@ export default function AuthPage({ onAuthSuccess }) {
             </div>
             <div>
               <h1>My Daily Progress</h1>
-              <span>Personal Daily Habit &amp; Reminder Tracker</span>
             </div>
           </div>
-
-          <h2 className="auth-hero-title">
-            Your own private space for every email account.
-          </h2>
-          <p className="auth-hero-desc">
-            Keep each person&rsquo;s daily tasks, completion history, streaks, and reminders
-            completely separate and safely stored in MySQL.
-          </p>
 
           <ul className="auth-feature-list">
             <li>
               <ShieldCheck size={18} />
-              <span>Separate login per email ID &amp; username with BCrypt-protected passwords</span>
+              <span>Private Account</span>
             </li>
             <li>
               <CalendarDays size={18} />
-              <span>Private daily progress history &amp; interactive calendar</span>
+              <span>Daily History</span>
             </li>
             <li>
               <Bell size={18} />
-              <span>Personal reminder times &amp; notification settings</span>
+              <span>Reminders</span>
             </li>
           </ul>
         </aside>
@@ -149,14 +140,9 @@ export default function AuthPage({ onAuthSuccess }) {
             </button>
           </div>
 
-          <h2 className="auth-heading">
-            {mode === 'login' ? 'Sign in to your account' : 'Create your account'}
+          <h2 className="auth-heading" style={{ marginBottom: 18 }}>
+            {mode === 'login' ? 'Login' : 'Create Account'}
           </h2>
-          <p className="auth-subheading">
-            {mode === 'login'
-              ? 'Use your email address or username and password to access your private progress.'
-              : 'Sign up with your email ID, username, and password to start tracking privately.'}
-          </p>
 
           {error && (
             <div className="alert-banner error" role="alert" style={{ marginBottom: 16 }}>
@@ -176,7 +162,7 @@ export default function AuthPage({ onAuthSuccess }) {
                     id="login-identifier"
                     type="text"
                     className="form-input with-left-icon"
-                    placeholder="you@example.com or username"
+                    placeholder="Email or username"
                     value={identifier}
                     onChange={(e) => setIdentifier(e.target.value)}
                     autoComplete="username"
@@ -196,7 +182,7 @@ export default function AuthPage({ onAuthSuccess }) {
                       id="reg-username"
                       type="text"
                       className="form-input with-left-icon"
-                      placeholder="e.g., arul_dev"
+                      placeholder="Username"
                       value={username}
                       onChange={(e) => setUsername(e.target.value)}
                       autoComplete="username"
@@ -217,7 +203,7 @@ export default function AuthPage({ onAuthSuccess }) {
                       id="reg-email"
                       type="email"
                       className="form-input with-left-icon"
-                      placeholder="you@example.com"
+                      placeholder="Email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       autoComplete="email"
@@ -239,7 +225,7 @@ export default function AuthPage({ onAuthSuccess }) {
                   id="auth-password"
                   type={showPassword ? 'text' : 'password'}
                   className="form-input with-left-icon with-right-icon"
-                  placeholder={mode === 'login' ? 'Enter your password' : 'At least 6 characters'}
+                  placeholder="Password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
@@ -267,7 +253,7 @@ export default function AuthPage({ onAuthSuccess }) {
                     id="reg-confirm-password"
                     type={showPassword ? 'text' : 'password'}
                     className="form-input with-left-icon"
-                    placeholder="Re-enter your password"
+                    placeholder="Confirm password"
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     autoComplete="new-password"
@@ -293,29 +279,15 @@ export default function AuthPage({ onAuthSuccess }) {
             </button>
           </form>
 
-          {mode === 'register' && (
-            <p className="auth-privacy-note">
-              Your data is kept separate from other users. Passwords are encrypted and never
-              visible to anyone. The app administrator can view progress statistics for app
-              management.
-            </p>
-          )}
-
           <p className="auth-switch-hint">
             {mode === 'login' ? (
-              <>
-                New here?{' '}
-                <button type="button" onClick={() => switchMode('register')}>
-                  Create a new account
-                </button>
-              </>
+              <button type="button" onClick={() => switchMode('register')}>
+                Create Account
+              </button>
             ) : (
-              <>
-                Already have an account?{' '}
-                <button type="button" onClick={() => switchMode('login')}>
-                  Login with your email
-                </button>
-              </>
+              <button type="button" onClick={() => switchMode('login')}>
+                Back to Login
+              </button>
             )}
           </p>
         </section>

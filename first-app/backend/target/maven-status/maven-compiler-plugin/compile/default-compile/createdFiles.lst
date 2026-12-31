@@ -18,6 +18,7 @@ com/mydailyprogress/model/DailyProgressHistory.class
 com/mydailyprogress/service/AuthService.class
 com/mydailyprogress/controller/ProgressController.class
 com/mydailyprogress/security/AdminRoleSync.class
+com/mydailyprogress/controller/HealthController.class
 com/mydailyprogress/security/SecurityConfig.class
 com/mydailyprogress/dto/ProgressSummaryResponse.class
 com/mydailyprogress/repository/DailyProgressHistoryRepository.class

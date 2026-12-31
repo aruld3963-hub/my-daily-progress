@@ -36,14 +36,10 @@ export default function DashboardPage({
     <div>
       {showPermissionPrompt && (
         <div className="alert-banner info">
-          <div className="alert-banner-content">
-            <Bell size={20} style={{ flexShrink: 0, marginTop: 2 }} />
-            <div>
-              <div className="alert-banner-title">Enable browser notifications</div>
-              <div className="alert-banner-desc">
-                Allow browser notifications so we can alert you if a daily task is still pending at
-                its reminder time while this site is open.
-              </div>
+          <div className="alert-banner-content" style={{ alignItems: 'center' }}>
+            <Bell size={18} style={{ flexShrink: 0 }} />
+            <div className="alert-banner-title" style={{ marginBottom: 0 }}>
+              Browser Notifications
             </div>
           </div>
           <button
@@ -51,7 +47,7 @@ export default function DashboardPage({
             className="btn btn-primary btn-sm"
             onClick={onRequestPermission}
           >
-            Allow Notifications
+            Allow
           </button>
         </div>
       )}
@@ -104,26 +100,21 @@ export default function DashboardPage({
 
           {tasks.length === 0 ? (
             <div className="empty-state">
-              <h3>No daily tasks yet</h3>
-              <p>
-                Add activities like English Learning, Coding Practice, or Java Spring Boot to start
-                tracking your daily progress.
-              </p>
+              <h3 style={{ marginBottom: 14 }}>No tasks</h3>
               <button type="button" className="btn btn-primary" onClick={onAddTask}>
                 <Plus size={16} />
-                <span>Add Your First Task</span>
+                <span>Add Task</span>
               </button>
             </div>
           ) : filteredTasks.length === 0 ? (
             <div className="empty-state">
-              <h3>No {filter} tasks</h3>
-              <p>Switch back to &ldquo;All&rdquo; to view all of today&rsquo;s activities.</p>
+              <h3 style={{ marginBottom: 14 }}>No {filter} tasks</h3>
               <button
                 type="button"
                 className="btn btn-secondary btn-sm"
                 onClick={() => setFilter('all')}
               >
-                Show All Tasks
+                Show All
               </button>
             </div>
           ) : (

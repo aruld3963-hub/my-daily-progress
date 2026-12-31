@@ -17,9 +17,7 @@ export default function InAppReminderBanner({
     <section className="reminder-panel" aria-live="polite" aria-label="In-app task reminders">
       <div className="reminder-panel-header">
         <BellRing size={18} />
-        <span>
-          {reminders.length} {reminders.length === 1 ? 'task reminder needs' : 'task reminders need'} your attention
-        </span>
+        <span>Reminders ({reminders.length})</span>
       </div>
 
       <div className="reminder-list">
@@ -30,7 +28,7 @@ export default function InAppReminderBanner({
               <div>
                 <div className="reminder-item-title">{item.title}</div>
                 <div className="reminder-item-meta">
-                  Scheduled for {formatReminderTime(item.reminderTime)} &bull;{' '}
+                  {formatReminderTime(item.reminderTime)} &bull;{' '}
                   {formatOverdueDuration(item.minutesOverdue)}
                 </div>
               </div>
@@ -43,7 +41,7 @@ export default function InAppReminderBanner({
                 onClick={() => onMarkDone(item.taskId)}
               >
                 <Check size={14} />
-                <span>Mark Done</span>
+                <span>Done</span>
               </button>
               <button
                 type="button"

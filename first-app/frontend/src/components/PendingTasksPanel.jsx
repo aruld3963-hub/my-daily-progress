@@ -16,16 +16,13 @@ export default function PendingTasksPanel({ pendingTasks, totalTasks, onMarkDone
       </div>
 
       {totalTasks === 0 ? (
-        <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>
-          No tasks created yet. Add your first daily activity to track pending items here.
-        </p>
+        <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)' }}>No tasks</p>
       ) : pendingTasks.length === 0 ? (
         <div className="all-done-state">
           <div className="all-done-icon">
             <PartyPopper size={24} />
           </div>
-          <h3>Zero pending tasks!</h3>
-          <p>You crushed every single goal for today. Take a well-earned break!</p>
+          <h3>All done</h3>
         </div>
       ) : (
         <div className="pending-list">
@@ -53,7 +50,7 @@ export default function PendingTasksPanel({ pendingTasks, totalTasks, onMarkDone
                         <span>Due at {formatReminderTime(task.reminderTime)}</span>
                       </>
                     ) : (
-                      <span>{task.category} &bull; Anytime today</span>
+                      <span>{task.category}</span>
                     )}
                   </div>
                 </div>

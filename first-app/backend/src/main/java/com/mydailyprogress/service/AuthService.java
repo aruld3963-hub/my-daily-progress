@@ -54,10 +54,10 @@ public class AuthService {
         String email = request.getEmail().trim().toLowerCase();
 
         if (userRepository.existsByEmailIgnoreCase(email)) {
-            throw new IllegalArgumentException("An account with this email address already exists.");
+            throw new IllegalArgumentException("Email already registered.");
         }
         if (userRepository.existsByUsernameIgnoreCase(username)) {
-            throw new IllegalArgumentException("This username is already taken. Please choose another one.");
+            throw new IllegalArgumentException("Username already taken.");
         }
 
         Role role = isConfiguredAdminEmail(email) ? Role.ADMIN : Role.USER;
@@ -84,7 +84,7 @@ public class AuthService {
         }
 
         if (!user.isEnabled()) {
-            throw new IllegalArgumentException("Your account has been disabled by the administrator.");
+            throw new IllegalArgumentException("Account disabled.");
         }
 
         String token = jwtService.generateToken(user);
@@ -110,12 +110,12 @@ public class AuthService {
 
     private void seedStarterTasksForUser(User user) {
         List<Task> starterTasks = List.of(
-                new Task(user, "English Learning", "Practice reading, vocabulary, and speaking for 30 minutes.", "Language", LocalTime.of(8, 30), true, 1),
-                new Task(user, "Coding Practice", "Solve 2–3 data structures or algorithm problems.", "Coding", LocalTime.of(10, 0), true, 2),
-                new Task(user, "Java Spring Boot", "Study REST APIs, JPA, or Spring Security concepts.", "Backend", LocalTime.of(14, 0), true, 3),
-                new Task(user, "React Learning", "Practice hooks, components, state management, and UI layout.", "Frontend", LocalTime.of(16, 30), true, 4),
-                new Task(user, "Project Development", "Build features, write tests, or fix bugs in your active project.", "Project", LocalTime.of(19, 0), true, 5),
-                new Task(user, "Typing Practice", "Spend 15 minutes improving typing speed and accuracy.", "Skill", LocalTime.of(21, 0), true, 6)
+                new Task(user, "English Learning", null, "Language", LocalTime.of(8, 30), true, 1),
+                new Task(user, "Coding Practice", null, "Coding", LocalTime.of(10, 0), true, 2),
+                new Task(user, "Java Spring Boot", null, "Backend", LocalTime.of(14, 0), true, 3),
+                new Task(user, "React Learning", null, "Frontend", LocalTime.of(16, 30), true, 4),
+                new Task(user, "Project Development", null, "Project", LocalTime.of(19, 0), true, 5),
+                new Task(user, "Typing Practice", null, "Skill", LocalTime.of(21, 0), true, 6)
         );
         taskRepository.saveAll(starterTasks);
     }

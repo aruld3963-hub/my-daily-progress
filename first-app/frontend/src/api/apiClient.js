@@ -47,7 +47,7 @@ async function request(path, options = {}, { skipAuth = false } = {}) {
     if (unauthorizedHandler) {
       unauthorizedHandler();
     }
-    throw new Error('Your session has expired. Please log in again.');
+    throw new Error('Session expired. Please log in.');
   }
 
   if (!response.ok) {

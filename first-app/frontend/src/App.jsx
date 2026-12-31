@@ -70,10 +70,7 @@ export default function App() {
       setConnectionError('');
       setHistoryRefreshSignal((s) => s + 1);
     } catch (err) {
-      setConnectionError(
-        err.message ||
-          'Cannot connect to the Spring Boot backend (http://localhost:8080). Make sure MySQL and the backend server are running.'
-      );
+      setConnectionError(err.message || 'Cannot connect to backend.');
     } finally {
       setLoading(false);
     }
@@ -105,17 +102,17 @@ export default function App() {
   function handleLogout() {
     clearWorkspaceState();
     logout();
-    addToast('Logged out successfully. You can now sign in with another email.', 'info');
+    addToast('Logged out', 'info');
   }
 
   async function handleSaveTask(payload) {
     if (editingTask) {
       await api.updateTask(editingTask.id, payload);
       clearLocalReminderKey(editingTask.id);
-      addToast('Task updated successfully.', 'success');
+      addToast('Task updated', 'success');
     } else {
       await api.createTask(payload);
-      addToast('New daily task added!', 'success');
+      addToast('Task added', 'success');
     }
     await loadDashboardData();
     await checkDueReminders();
@@ -127,12 +124,12 @@ export default function App() {
     try {
       await api.deleteTask(deleteTarget.id);
       clearLocalReminderKey(deleteTarget.id);
-      addToast(`Deleted "${deleteTarget.title}".`, 'info');
+      addToast('Task deleted', 'info');
       setDeleteTarget(null);
       await loadDashboardData();
       await checkDueReminders();
     } catch (err) {
-      addToast(err.message || 'Failed to delete task.', 'error');
+      addToast(err.message || 'Delete failed', 'error');
     } finally {
       setDeleting(false);
     }
@@ -142,25 +139,22 @@ export default function App() {
     const nextState = !task.completed;
     try {
       await api.toggleTaskCompletion(task.id, nextState);
-      addToast(
-        nextState ? `Completed "${task.title}"!` : `Marked "${task.title}" as pending.`,
-        nextState ? 'success' : 'info'
-      );
+      addToast(nextState ? 'Completed' : 'Marked pending', nextState ? 'success' : 'info');
       await loadDashboardData();
       await checkDueReminders();
     } catch (err) {
-      addToast(err.message || 'Could not update task status.', 'error');
+      addToast(err.message || 'Update failed', 'error');
     }
   }
 
   async function handleReminderMarkDone(taskId) {
     try {
       await api.toggleTaskCompletion(taskId, true);
-      addToast('Task completed! Great job keeping up.', 'success');
+      addToast('Completed', 'success');
       await loadDashboardData();
       await checkDueReminders();
     } catch (err) {
-      addToast(err.message || 'Could not complete task.', 'error');
+      addToast(err.message || 'Update failed', 'error');
     }
   }
 
@@ -169,22 +163,22 @@ export default function App() {
     try {
       await api.snoozeReminder(taskId, mins);
       clearLocalReminderKey(taskId);
-      addToast(`Reminder snoozed for ${mins} minutes.`, 'info');
+      addToast(`Snoozed ${mins}m`, 'info');
       await loadDashboardData();
       await checkDueReminders();
     } catch (err) {
-      addToast(err.message || 'Could not snooze reminder.', 'error');
+      addToast(err.message || 'Snooze failed', 'error');
     }
   }
 
   async function handleReminderDismiss(taskId) {
     try {
       await api.dismissReminder(taskId);
-      addToast('Reminder dismissed for today.', 'info');
+      addToast('Dismissed', 'info');
       await loadDashboardData();
       await checkDueReminders();
     } catch (err) {
-      addToast(err.message || 'Could not dismiss reminder.', 'error');
+      addToast(err.message || 'Dismiss failed', 'error');
     }
   }
 
@@ -192,19 +186,19 @@ export default function App() {
     try {
       const updated = await api.updateNotificationSettings(newSettings);
       setSettings(updated);
-      addToast('Notification settings saved to MySQL.', 'success');
+      addToast('Settings saved', 'success');
       await checkDueReminders();
     } catch (err) {
-      addToast(err.message || 'Could not save settings.', 'error');
+      addToast(err.message || 'Save failed', 'error');
     }
   }
 
   async function handleRequestPermission() {
     const result = await requestNotificationPermission();
     if (result === 'granted') {
-      addToast('Browser notifications enabled!', 'success');
+      addToast('Notifications allowed', 'success');
     } else if (result === 'denied') {
-      addToast('Browser notifications were blocked by your browser.', 'warning');
+      addToast('Notifications blocked', 'warning');
     }
   }
 
@@ -212,7 +206,7 @@ export default function App() {
     return (
       <div className="loading-state" style={{ minHeight: '100vh', justifyContent: 'center' }}>
         <div className="spinner" />
-        <span>Checking your session...</span>
+        <span>Loading...</span>
       </div>
     );
   }
@@ -246,7 +240,7 @@ export default function App() {
             <div className="alert-banner-content">
               <ServerCrash size={20} style={{ flexShrink: 0, marginTop: 2 }} />
               <div>
-                <div className="alert-banner-title">Backend connection issue</div>
+                <div className="alert-banner-title">Connection Error</div>
                 <div className="alert-banner-desc">{connectionError}</div>
               </div>
             </div>
@@ -266,7 +260,7 @@ export default function App() {
         {loading ? (
           <div className="loading-state">
             <div className="spinner" />
-            <span>Loading {user.username}&rsquo;s daily progress...</span>
+            <span>Loading...</span>
           </div>
         ) : activePage === 'dashboard' ? (
           <DashboardPage
@@ -307,7 +301,7 @@ export default function App() {
       </main>
 
       <footer className="app-footer">
-        My Daily Progress &bull; Signed in as <strong>{user.email}</strong>
+        My Daily Progress &bull; {user.email}
       </footer>
 
       <TaskModal

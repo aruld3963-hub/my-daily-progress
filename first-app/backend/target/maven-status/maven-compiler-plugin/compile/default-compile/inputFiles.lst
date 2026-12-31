@@ -1,6 +1,7 @@
 /Users/aruldavid/first-app/backend/src/main/java/com/mydailyprogress/MyDailyProgressApplication.java
 /Users/aruldavid/first-app/backend/src/main/java/com/mydailyprogress/controller/AdminController.java
 /Users/aruldavid/first-app/backend/src/main/java/com/mydailyprogress/controller/AuthController.java
+/Users/aruldavid/first-app/backend/src/main/java/com/mydailyprogress/controller/HealthController.java
 /Users/aruldavid/first-app/backend/src/main/java/com/mydailyprogress/controller/NotificationSettingsController.java
 /Users/aruldavid/first-app/backend/src/main/java/com/mydailyprogress/controller/ProgressController.java
 /Users/aruldavid/first-app/backend/src/main/java/com/mydailyprogress/controller/ReminderController.java

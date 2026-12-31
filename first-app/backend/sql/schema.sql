@@ -15,7 +15,7 @@ CREATE TABLE IF NOT EXISTS users (
     email VARCHAR(160) NOT NULL UNIQUE,
     password_hash VARCHAR(255) NOT NULL,
     role VARCHAR(20) NOT NULL DEFAULT 'USER',
-    enabled BOOLEAN NOT NULL DEFAULT TRUE,
+    enabled BIT(1) NOT NULL DEFAULT b'1',
     created_at DATETIME NOT NULL,
     updated_at DATETIME NOT NULL
 );

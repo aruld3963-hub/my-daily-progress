@@ -115,14 +115,14 @@ export function useReminders({ userId, settings, enabled, onNotifyToast }) {
         if (canBrowserNotify) {
           const sent = sendBrowserNotification(
             `Reminder: ${item.title}`,
-            `Scheduled for ${formatReminderTime(item.reminderTime)}. Don't forget to complete it today!`,
+            `Scheduled: ${formatReminderTime(item.reminderTime)}`,
             `mdp-${userId}-${todayIso}-${item.taskId}`
           );
           if (sent) {
             saveLocalNotified(userId, todayIso, dedupKey);
             await api.markReminderNotified(item.taskId);
             if (onNotifyToast) {
-              onNotifyToast(`Reminder sent: ${item.title}`, 'warning');
+              onNotifyToast(`Reminder: ${item.title}`, 'warning');
             }
           }
         }

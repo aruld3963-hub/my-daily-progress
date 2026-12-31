@@ -6,7 +6,6 @@ import {
   Circle,
   Eye,
   Flame,
-  Lock,
   RefreshCw,
   Search,
   ShieldCheck,
@@ -130,16 +129,10 @@ export default function AdminPage({ currentUser, onToast }) {
   return (
     <div>
       <div className="section-header" style={{ marginBottom: 20 }}>
-        <div>
-          <h2 className="section-title" style={{ fontSize: '1.35rem' }}>
-            <ShieldCheck size={24} color="#4f46e5" />
-            <span>Admin Control Panel</span>
-          </h2>
-          <p style={{ fontSize: '0.86rem', color: 'var(--text-muted)', marginTop: 2 }}>
-            Monitor all registered users, view each person&rsquo;s daily progress, and manage
-            accounts.
-          </p>
-        </div>
+        <h2 className="section-title" style={{ fontSize: '1.35rem' }}>
+          <ShieldCheck size={24} color="#4f46e5" />
+          <span>Admin</span>
+        </h2>
         <button
           type="button"
           className="btn btn-secondary btn-sm"
@@ -170,7 +163,7 @@ export default function AdminPage({ currentUser, onToast }) {
           </div>
           <div>
             <div className="stat-value tabular-nums">{overview?.totalUsers ?? 0}</div>
-            <div className="stat-label">Total Registered Users</div>
+            <div className="stat-label">Users</div>
           </div>
         </div>
 
@@ -190,7 +183,7 @@ export default function AdminPage({ currentUser, onToast }) {
           </div>
           <div>
             <div className="stat-value tabular-nums">{overview?.usersCompletedAllToday ?? 0}</div>
-            <div className="stat-label">100% Done Today</div>
+            <div className="stat-label">100% Today</div>
           </div>
         </div>
 
@@ -202,7 +195,7 @@ export default function AdminPage({ currentUser, onToast }) {
             <div className="stat-value tabular-nums">
               {overview?.averageCompletionToday ?? 0}%
             </div>
-            <div className="stat-label">Average Progress Today</div>
+            <div className="stat-label">Avg Progress</div>
           </div>
         </div>
       </div>
@@ -215,26 +208,21 @@ export default function AdminPage({ currentUser, onToast }) {
               <input
                 type="text"
                 className="form-input with-left-icon"
-                placeholder="Search by username or email..."
+                placeholder="Search users..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-            </div>
-
-            <div className="admin-privacy-pill">
-              <Lock size={13} />
-              <span>Passwords are BCrypt-hashed &amp; hidden</span>
             </div>
           </div>
 
           {loading ? (
             <div className="loading-state">
               <div className="spinner" />
-              <span>Loading users from MySQL...</span>
+              <span>Loading...</span>
             </div>
           ) : users.length === 0 ? (
             <div style={{ padding: '40px 20px', textAlign: 'center', color: 'var(--text-muted)' }}>
-              No matching users found.
+              No users
             </div>
           ) : (
             <div className="table-scroll">
@@ -243,7 +231,7 @@ export default function AdminPage({ currentUser, onToast }) {
                   <tr>
                     <th>User</th>
                     <th>Role</th>
-                    <th>Today&rsquo;s Progress</th>
+                    <th>Progress</th>
                     <th>Streak</th>
                     <th>Status</th>
                     <th style={{ textAlign: 'right' }}>Actions</th>
@@ -384,7 +372,7 @@ export default function AdminPage({ currentUser, onToast }) {
 
             <div className="form-group" style={{ marginBottom: 14 }}>
               <label className="form-label" htmlFor="admin-detail-date">
-                Inspect Date
+                Date
               </label>
               <input
                 id="admin-detail-date"
@@ -398,7 +386,7 @@ export default function AdminPage({ currentUser, onToast }) {
             {loadingDetail ? (
               <div className="loading-state" style={{ padding: '28px 10px' }}>
                 <div className="spinner" />
-                <span>Loading user tasks...</span>
+                <span>Loading...</span>
               </div>
             ) : userDetail ? (
               <>
@@ -412,7 +400,7 @@ export default function AdminPage({ currentUser, onToast }) {
 
                 {userDetail.tasks.length === 0 ? (
                   <p style={{ fontSize: '0.84rem', color: 'var(--text-muted)', marginTop: 12 }}>
-                    No task logs recorded for this user on the selected date.
+                    No records
                   </p>
                 ) : (
                   <div className="detail-task-list">
@@ -493,9 +481,7 @@ export default function AdminPage({ currentUser, onToast }) {
             </div>
             <div className="modal-body">
               <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
-                Are you sure you want to permanently delete{' '}
-                <strong>{deleteTarget.username}</strong> ({deleteTarget.email}) and all of their
-                tasks and history from MySQL?
+                Delete <strong>{deleteTarget.username}</strong> ({deleteTarget.email})?
               </p>
             </div>
             <div className="modal-footer">
